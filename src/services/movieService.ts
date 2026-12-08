@@ -1,14 +1,8 @@
 import axios, { type AxiosResponse } from 'axios'
-import type { Movie } from '../types/movie'
+import type { TMDBSearchResponse } from '../types/movie'
 
-interface TMDBSearchResponse {
-  page: number
-  results: Movie[]
-  total_pages: number
-  total_results: number
-}
 
-export async function fetchMovies(query: string): Promise<Movie[]> {
+export async function fetchMovies(query: string, page: number): Promise<TMDBSearchResponse> {
   const token = import.meta.env.VITE_TMDB_TOKEN
 
   const response: AxiosResponse<TMDBSearchResponse> = await axios.get(
@@ -16,6 +10,7 @@ export async function fetchMovies(query: string): Promise<Movie[]> {
     {
       params: {
         query,
+        page,
       },
       headers: {
         Authorization: `Bearer ${token}`,
@@ -23,5 +18,5 @@ export async function fetchMovies(query: string): Promise<Movie[]> {
     },
   )
 
-  return response.data.results
+  return response.data
 }

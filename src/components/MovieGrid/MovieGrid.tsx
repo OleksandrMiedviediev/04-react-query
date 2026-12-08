@@ -25,13 +25,15 @@ export default function MovieGrid({ onSelect, movies }: MovieGridProps) {
             className={css.card}
             onClick={(event) => handleClick(event, movie)}
           >
-            {movie.poster_path && (
+            {movie.poster_path ? (
               <img
                 className={css.image}
                 src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
                 alt={movie.title}
                 loading="lazy"
               />
+            ) : (
+              <div className={css.noPoster}>No poster available</div>
             )}
             <h2 className={css.title}>{movie.title}</h2>
           </div>
